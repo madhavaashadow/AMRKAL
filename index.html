@@ -1,0 +1,359 @@
+
+<h1>Professional Tiles & Marble<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMRKAL MADHAVAA SHADOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0f172a;color:#fff;scroll-behavior:smooth}
+header{position:fixed;width:100%;top:0;background:#020617;padding:15px;display:flex;justify-content:space-between;align-items:center;z-index:1000}
+header h1{font-size:20px}
+nav a{color:#fff;margin:0 10px;text-decoration:none;font-size:14px}
+.hero{height:100vh;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),url('https://images.unsplash.com/photo-1503387762-592deb58ef4e') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.hero h1{font-size:50px}
+.btn{margin-top:25px;background:#ff6600;padding:14px 30px;border-radius:8px;text-decoration:none;color:#fff}
+section{padding:80px 20px;text-align:center}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#1e293b;padding:25px;border-radius:15px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.gallery img{width:100%;border-radius:10px}
+.review{background:#1e293b;padding:20px;margin:10px;border-radius:10px}
+form input,form textarea{width:90%;padding:12px;margin:10px;border-radius:8px;border:none}
+form button{padding:12px 25px;background:#ff6600;border:none;border-radius:8px;color:#fff}
+footer{background:#020617;padding:20px;text-align:center;color:#aaa}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;padding:15px;border-radius:50%;color:#fff}
+.chatbot{position:fixed;bottom:80px;right:20px;width:250px;background:#1e293b;border-radius:10px;display:none;flex-direction:column}
+.chatbot-header{background:#ff6600;padding:10px;border-radius:10px 10px 0 0}
+.chatbot-body{padding:10px;height:200px;overflow-y:auto;font-size:12px}
+.chatbot input{border:none;padding:10px;width:100%}
+</style>
+</head>
+<body><header>
+<h1>AMRKAL MADHAVAA SHADOW</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#services">Services</a>
+<a href="#gallery">Work</a>
+<a href="#contact">Contact</a>
+</nav>
+</header><div class="hero">
+<h1>Luxury Tiles & Marble Work</h1>
+<a href="#contact" class="btn">Get Free Quote</a>
+<BR><P>👉</P>
+</div><section id="services">
+<h2><FONT COLOR="RED">Our Services</FONT></h2>
+<div class="services">
+<div class="card"><FONT COLOR="PRED">Tiles Installation</div>
+<div class="card">Marble Work</div>
+<div class="card">Granite Work</div>
+<div class="card">Interior Design</div>
+</div></FONT>
+</section><section id="gallery">
+<h2><FONT COLOR="RED">Our Projects</FONT></h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+</div>
+</section><section>
+<h2><FONT COLOR="BLACK">Customer Reviews</FONT></h2>
+<div class="review">"Best work!" ⭐⭐⭐⭐⭐</div>
+</section><section id="contact">
+<h2><FONT COLOR="RED">Send Inquiry</FONT></h2>
+<form onsubmit="saveData(); sendWhatsApp(); return false;">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+<textarea id="msg" placeholder="Your Requirement"></textarea>
+<button type="submit">Send</button>
+</form>
+</section><section>
+<h2><FONT COLOR="RED">Our Location</FONT></h2>
+<iframe src="https://www.google.com/maps?q=BASTI&output=embed" width="90%" height="300" style="border-radius:10px"></iframe>
+</section><footer>
+<p>📞 +91 7081721056</p>
+<p>📍 UTTER PRADESH, BASTI & Nearby Areas</p>
+</footer><a href="#" class="whatsapp" onclick="sendWhatsApp()">💬</a>
+
+<div class="chatbot" id="chatbot">
+<div class="chatbot-header">Chat Support</div>
+<div class="chatbot-body" id="chatBody"></div>
+<input type="text" placeholder="Type message..." onkeydown="chat(event)">
+</div><button onclick="toggleChat()" style="position:fixed;bottom:140px;right:20px">Chat</button>
+
+<script>
+function sendWhatsApp(){
+let name=document.getElementById('name').value;
+let phone=document.getElementById('phone').value;
+let msg=document.getElementById('msg').value;
+let url=https://wa.me/9170081721056?text=Name:${name}%0APhone:${phone}%0AWork:${msg};
+window.open(url,'_blank');
+}
+
+function saveData(){
+let data={
+name:document.getElementById('name').value,
+phone:document.getElementById('phone').value,
+msg:document.getElementById('msg').value
+};
+let leads=JSON.parse(localStorage.getItem('leads')||"[]");
+leads.push(data);
+localStorage.setItem('leads',JSON.stringify(leads));
+}
+
+function toggleChat(){
+document.getElementById('chatbot').style.display='flex';
+}
+
+function chat(e){
+if(e.key==='Enter'){
+let input=e.target.value;
+let body=document.getElementById('chatBody');
+body.innerHTML+=<div>You: ${input}</div>;
+body.innerHTML+=<div>Bot: We will contact you soon!</div>;
+e.target.value='';
+}
+}
+</script></body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>AMRKAL MADHAVAA SHADOW</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body {margin:0;font-family:sans-serif;background:#f4f4f4}
+
+/* HEADER */
+header{
+background:linear-gradient(90deg,#ff6a00,#ee0979);
+color:white;padding:15px;text-align:center;
+}
+
+/* LOGO */
+.logo{
+font-size:28px;font-weight:bold;
+}
+
+/* NAV */
+nav{
+background:#222;padding:10px;text-align:center;
+}
+nav a{
+color:white;margin:10px;text-decoration:none;font-size:14px;
+}
+
+/* HERO */
+.hero{
+background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c') center/cover;
+height:300px;color:white;display:flex;
+flex-direction:column;justify-content:center;align-items:center;
+text-shadow:2px 2px 5px black;
+}
+.hero button{
+padding:12px;background:#00c853;border:none;color:white;
+font-size:16px;cursor:pointer;
+}
+
+/* SECTION */
+section{padding:20px}
+
+/* CARDS */
+.card{
+background:white;padding:15px;margin:10px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* FORM */
+input,select,textarea{
+width:95%;padding:10px;margin:8px;border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:12px;background:#28a745;color:white;border:none;
+cursor:pointer;border-radius:5px;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp{
+position:fixed;bottom:20px;right:20px;
+background:#25D366;color:white;padding:15px;
+border-radius:50%;font-size:20px;
+}
+
+/* FOOTER */
+footer{
+background:#222;color:white;text-align:center;padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🏗️<H1><FONT COLOR="WHITE" BGCOLOR="BLACK"> AMRKAL MADHAVAA SHADOW</H1></FONT></div>
+<p>Best Tiles, Marble & Granite Work in UP BASTI</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</h1>
+<button onclick="document.getElementById('contact').scrollIntoView()">Get Quote</button>
+</div>
+
+<section id="about">
+<h1><FONT COLOR="BLACK">About Us</FONT></h1>
+<div class="card">
+<p>
+<FONT COLOR="BROWN">Founder: <b>AMRKAL MADHAVAA SHADOW</FONT></b><br>
+<FONT COLOR="BLUE">GROUPS OF AMS provides expert Tiles, Marble & Granite installation services in UP Basti.</FONT><br>
+<FONT COLOR="BROWN">We deliver high-quality work with trust and experience.</FONT>
+</p>
+</div>
+</section>
+
+<section id="services">
+<h2><FONT COLOR="BLACK">Our Services</FONT></h2>
+
+<div class="card">🧱 <FONT COLOR="BLUE">Tiles Installation</div>
+<div class="card">🪨 Marble Work</div>
+<div class="card">🪵 Granite Work</div>
+<div class="card">✨ Floor Polishing</div>
+<div class="card">🚿 Bathroom / Kitchen Design</div></FONT>
+
+</section>
+
+<section id="gallery">
+<h1><FONT COLOR="RED"BGCOLOR="BLACK">Our Work</FONT></h1>
+<img src="https://images.unsplash.com/photo-1599696848652-f0ff23bc911f" width="100%">
+</section>
+
+<section id="contact">
+<h2>Book Service</h2>
+
+<input id="name" placeholder="Name">
+<input id="phone" placeholder="Phone Number">
+<input id="location" value="UP Basti">
+
+<select id="work">
+<option><B>Tiles</option>
+<option>Marble</option>
+<option>Granite</option>
+</select>
+
+<select id="place">
+<option>Bathroom</option>
+<option>Room</option>
+<option>Kitchen</option>
+<option>Hall</option>
+<option>Balcony</option>
+</select></B>
+
+<textarea id="req" placeholder="Requirement"></textarea>
+
+<button onclick="pdf()">Get Free Quote + Download PDF</button>
+
+<h3>📞 7081721056</h3>
+
+<!-- MAP -->
+<iframe src="https://maps.google.com/maps?q=UP%20Basti&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%" height="200"></iframe>
+
+</section>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/917081721056">💬</a>
+
+<section>
+<h1><FONT COLOR="BLACK">Customer Reviews</FONT></h1>
+<div class="card">⭐⭐⭐⭐⭐ Excellent work!</div>
+<div class="card">⭐⭐⭐⭐ Very professional</div>
+</section>
+
+<section>
+<h2><FONT COLOR="RED">Pricing</FONT></h2>
+<div class="card"><FONT COLOR="BLACK">Starting from ₹40-₹100/sq ft</FONT></div>
+<div class="card"><BOLD><FONT COLOR="BROWN">Free site visit available</BOLD><FONT></div>
+</section>
+
+<footer>
+© GROUPS OF AMS | All Rights Reserved
+<BR>
+<H1>“Hi 👋 क्या आप अपने घर में tiles/marble लगवाना चाहते हैं? अभी message करें!”</H1>
+</footer>
+
+<script>
+function pdf(){
+const { jsPDF } = window.jspdf;
+let doc=new jsPDF();
+
+doc.text("GROUPS OF AMS ENQUIRY",20,20);
+doc.text("Name: "+name.value,20,40);
+doc.text("Phone: "+phone.value,20,50);
+doc.text("Location: "+location.value,20,60);
+doc.text("Work: "+work.value,20,70);
+doc.text("Place: "+place.value,20,80);
+doc.text("Requirement: "+req.value,20,90);
+
+doc.save("enquiry.pdf");
+alert("PDF Downloaded!");
+}
+</script>
+
+</body>
+</html>
+<p>
+ <h2><centre>“हम टाइल्स, मार्बल और ग्रेनाइट का काम ₹40 से ₹100 प्रति वर्ग फुट (Square Foot) तक करते हैं।
+अंतिम कीमत काम की गुणवत्ता, डिज़ाइन, लोकेशन और साइट की स्थिति के अनुसार तय की जाती है।
+हर प्रोजेक्ट के लिए अलग-अलग रेट हो सकता है, इसलिए सही जानकारी के लिए साइट <B>Visit</B> आवश्यक है।”</h2>
+</p>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+</head>
+<body>
+
+<h1>All Customer Requests</h1>
+
+<div id="data"></div>
+
+<script>
+async function loadData() {
+  const res = await fetch("http://localhost:5000/requests");
+  const data = await res.json();
+
+  let html = "";
+  data.forEach(item => {
+    html += `
+      <div>
+        <h3>${item.name}</h3>
+        <p>${item.phone}</p>
+        <p>${item.address}</p>
+        <p>${item.service}</p>
+        <hr>
+      </div>
+    `;
+  });
+
+  document.getElementById("data").innerHTML = html;
+}
+
+loadData();
+</script>
+
+</body>
+</html>
